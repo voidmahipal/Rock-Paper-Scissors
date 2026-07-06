@@ -1,77 +1,159 @@
 function getComputerChoice() {
     return Math.floor((Math.random()*3));
 }
-
-function getHumanChoice() {
-    let choice=prompt("Enter your choice : ");
-    return choice;
-}
 let humanScore=0;
 let computerScore=0;
 
 function playRound(humanChoice,computerChoice) {
 
-    humanChoice=humanChoice.toLowerCase();
-
     if(humanChoice==="rock" && computerChoice===0) {
-        console.log("Tie,no one won!!");
-        console.log("Your choice : "+humanChoice+". Computer choice was : Rock");
+        return "Tie!! Your choice : "+humanChoice+". Computer choice : Rock";
     } 
     else if(humanChoice==="rock" && computerChoice===1) {
-        console.log("You lose! Paper beats Rock");
         computerScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Paper");
+        return "You lose!! Your choice : "+humanChoice+". Computer choice was : Paper";
     }
     else if(humanChoice==="rock" && computerChoice===2) {
-        console.log("You win! Rock beats Scissors");
         humanScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Scissors");
+        return "You win!! Your choice : "+humanChoice+". Computer choice was : Scissors";
     }
     else if(humanChoice==="paper" && computerChoice===0) {
-        console.log("You win! Paper beats Rock");
         humanScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Rock");
+        return "You win!! Your choice : "+humanChoice+". Computer choice was : Rock";
     } 
     else if(humanChoice==="paper" && computerChoice===1) {
-        console.log("Tie,no one won!!");
-        console.log("Your choice : "+humanChoice+". Computer choice was : Paper");
+        return "Tie!! Your choice : "+humanChoice+". Computer choice was : Paper";
     }
     else if(humanChoice==="paper" && computerChoice===2) {
-        console.log("You lose! Scissors beats Paper");
         computerScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Scissors");
+        return "You lose!! Your choice : "+humanChoice+". Computer choice was : Scissors";
     }
     else if(humanChoice==="scissors" && computerChoice===0) {
-        console.log("You lose! Rock beats Scissors");
         computerScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Rock");
+        return "You lose!! Your choice : "+humanChoice+". Computer choice was : Rock";
     } 
     else if(humanChoice==="scissors" && computerChoice===1) {
-        console.log("You win! Scissors beats Paper");
         humanScore++;
-        console.log("Your choice : "+humanChoice+". Computer choice was : Paper");
+        return "You win!! Your choice : "+humanChoice+". Computer choice was : Paper";
     }
     else if(humanChoice==="scissors" && computerChoice===2) {
-        console.log("Tie,no one won!!");
-        console.log("Your choice : "+humanChoice+". Computer choice was : Scissors");
+        return "Tie!! Your choice : "+humanChoice+". Computer choice was : Scissors";
     }
     else{
         console.log("Invalid Choice!!");
     }
 }
 
-function playGame() {
-    for(let i=0;i<5;i++) {
-        playRound(getHumanChoice(),getComputerChoice());
-    }
-    if(humanScore>computerScore) {
-        console.log("You won!!, Your Score : "+humanScore+"/5");
-    }
-    else if(humanScore<computerScore) {
-        console.log("You lose!!, Your Score : "+humanScore+"/5");
-    }
-    else{
-        console.log("Tied!!, Your Score : "+humanScore+"/5");
-    }
-}
-playGame();
+const rock = document.querySelector("button");
+const paper = rock.nextElementSibling;
+const scissors = paper.nextElementSibling;
+
+const resboard = document.querySelector(".res");
+
+rock.addEventListener("click",()=> {
+    let res = playRound("rock",getComputerChoice());
+
+    const announce = document.createElement("p");
+    announce.textContent = res;
+
+    const score = document.createElement("p");
+    score.textContent = "You : "+humanScore+" Computer : "+computerScore;
+
+    resboard.appendChild(announce);
+    resboard.appendChild(score);
+
+    if(humanScore===5 || computerScore===5) {
+        const winner = document.createElement("h3");
+        winner.textContent = humanScore===5 ? "You won a round.👏" : "You lost a round🤣🫵";
+
+        rock.disabled=true;
+        paper.disabled=true;
+        scissors.disabled=true;
+
+        const restart = document.createElement("button");
+        restart.textContent = "Wanna play another round?";
+
+        resboard.appendChild(winner);
+        resboard.appendChild(restart);
+
+        restart.addEventListener("click",()=>{
+            resboard.replaceChildren();
+            rock.disabled=false;
+            paper.disabled=false;
+            scissors.disabled=false;
+        })
+        humanScore=0;
+        computerScore=0;
+    }   
+})
+paper.addEventListener("click",()=> {
+    let res = playRound("paper",getComputerChoice());
+
+    const announce = document.createElement("p");
+    announce.textContent = res;
+
+    const score = document.createElement("p");
+    score.textContent = "You : "+humanScore+" Computer : "+computerScore;
+    resboard.appendChild(announce);
+    resboard.appendChild(score);
+
+    if(humanScore===5 || computerScore===5) {
+        const winner = document.createElement("h3");
+        winner.textContent = humanScore===5 ? "You won a round.👏" : "You lost a round🤣🫵";
+
+        rock.disabled=true;
+        paper.disabled=true;
+        scissors.disabled=true;
+
+        const restart = document.createElement("button");
+        restart.textContent = "Wanna play another round?";
+
+        resboard.appendChild(winner);
+        resboard.appendChild(restart);
+
+        restart.addEventListener("click",()=>{
+            resboard.replaceChildren();
+            rock.disabled=false;
+            paper.disabled=false;
+            scissors.disabled=false;
+        })
+        humanScore=0;
+        computerScore=0;
+    }  
+})
+scissors.addEventListener("click",()=> {
+    let res = playRound("scissors",getComputerChoice());
+
+    const announce = document.createElement("p");
+    announce.textContent = res;
+
+    const score = document.createElement("p");
+    score.textContent = "You : "+humanScore+" Computer : "+computerScore;
+
+    resboard.appendChild(announce);
+    resboard.appendChild(score);
+
+    if(humanScore===5 || computerScore===5) {
+        const winner = document.createElement("h3");
+        winner.textContent = humanScore===5 ? "You won a round.👏" : "You lost a round🤣🫵";
+
+        rock.disabled=true;
+        paper.disabled=true;
+        scissors.disabled=true;
+
+        const restart = document.createElement("button");
+        restart.textContent = "Wanna play another round?";
+
+        resboard.appendChild(winner);
+        resboard.appendChild(restart);
+
+        restart.addEventListener("click",()=>{
+            resboard.replaceChildren();
+            rock.disabled=false;
+            paper.disabled=false;
+            scissors.disabled=false;
+        })
+        humanScore=0;
+        computerScore=0;
+    }  
+})
